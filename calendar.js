@@ -1,3 +1,4 @@
+const days = document.getElementById("days");
 const times = document.getElementById("times");
 
 // 0 is Sunday, 6 is Saturday. An empty list means closed.
@@ -20,22 +21,23 @@ function showTimes(date) {
     times.appendChild(button);
   }
 }
-const days = document.getElementById("days"); // the empty box in your HTML
 
 function addDay(date) {
   const button = document.createElement("button");
   button.textContent = date.toLocaleDateString("en-CA", {
     weekday: "short", month: "short", day: "numeric"
   });
-    button.addEventListener("click", function () {
+  button.addEventListener("click", function () {
     showTimes(date);
   });
   days.appendChild(button);
 }
 
-// repeat 7 times: today, tomorrow, and so on
-for (let i = 0; i < 7; i++) {
-  const date = new Date();
-  date.setDate(date.getDate() + i);
+const now = new Date();
+now.setHours(now.getHours() - 2); // a new day starts at 2 am
+
+for (let i = 0; i < 21; i++) { // 21 days = 3 weeks
+  const date = new Date(now);
+  date.setDate(now.getDate() + i);
   addDay(date);
 }
